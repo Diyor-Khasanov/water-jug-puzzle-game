@@ -1,0 +1,23 @@
+
+> water-jug-puzzle-game@0.1.0 dev
+> next dev
+
+▲ Next.js 16.2.10 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.0.2:3000
+✓ Ready in 1080ms
+
+○ Compiling / ...
+ GET / 200 in 7.7s (next.js: 7.3s, application-code: 441ms)
+ GET / 200 in 309ms (next.js: 75ms, application-code: 234ms)
+[browser] Cannot update a component (`Home`) while rendering a different component (`GlassJugsContainer`). To locate the bad setState() call inside `GlassJugsContainer`, follow the stack trace as described in https://react.dev/link/setstate-in-render
+    at handlePourSuccess (app/page.tsx:22:5)
+    at <unknown> (app/components/game/GlassJugsContainer.tsx:48:9)
+    at GlassJugsContainer (app/components/game/GlassJugsContainer.tsx:16:35)
+  20 |
+  21 |   const handlePourSuccess = (fromCapacity: number, toCapacity: number, poured: number) => {
+> 22 |     setMovesCount((prev) => prev + 1);
+     |     ^
+  23 |     setHistoryList((prev) => [
+  24 |       ...prev,
+  25 |       `Poured ${poured}L from ${fromCapacity}L to ${toCapacity}L`, (app/page.tsx:22:5)

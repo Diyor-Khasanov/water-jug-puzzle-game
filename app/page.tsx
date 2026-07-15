@@ -1,65 +1,75 @@
-import Image from "next/image";
+"use client";
+
+import React, { useState } from "react";
+import { GameFrame } from "./components/layout/GameFrame";
+import { DesertBackground } from "./components/layout/DesertBackground";
+import { LeftSidebar } from "./components/sidebar/LeftSidebar";
+import { RightSidebar } from "./components/sidebar/RightSidebar";
+import { LevelBanner } from "./components/ui/LevelBanner";
+import { GameControls } from "./components/game/GameControls";
+import { StonePillar } from "./components/game/StonePillar";
+import { StonePlatform } from "./components/game/StonePlatform";
+import { BronzeFaucet } from "./components/game/BronzeFaucet";
+import { GlassJugsContainer } from "./components/game/GlassJugsContainer";
+import { BottomBanner } from "./components/ui/BottomBanner";
+import { INITIAL_JUG_STATES } from "./constants/game";
 
 export default function Home() {
+  const [movesCount, setMovesCount] = useState(0);
+  const [historyList, setHistoryList] = useState<string[]>([]);
+
+  const handlePourSuccess = (fromCapacity: number, toCapacity: number, poured: number) => {
+    setMovesCount((prev) => prev + 1);
+    setHistoryList((prev) => [
+      ...prev,
+      `Poured ${poured}L from ${fromCapacity}L to ${toCapacity}L`,
+    ]);
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="w-screen h-screen flex items-center justify-center bg-zinc-950 p-2 sm:p-4 overflow-hidden select-none">
+      {/* 16:9 Premium Decorative Outer Frame container */}
+      <GameFrame>
+        {/* Layer 1: Semi-blurred sunset Desert Vector Artwork Background */}
+        <DesertBackground />
+
+        {/* Layer 2: Top Decorative Banner Header & Controls Grid */}
+        <div className="relative w-full flex items-center justify-between px-2 z-30 select-none pointer-events-auto h-16">
+          <div className="w-[24%]" /> {/* Left alignment Spacer */}
+          <LevelBanner level="LEVEL 7" difficulty="Intermediate" />
+          <div className="w-[24%] flex justify-end">
+            <GameControls />
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+
+        {/* Layer 3: Main Layout Panels Grid */}
+        <div className="relative w-full flex-1 flex justify-between px-2 py-1 gap-2 overflow-hidden z-20 pointer-events-auto">
+          {/* Left Side Status Sidebar */}
+          <LeftSidebar movesCount={movesCount} bestMovesList="4L / 7L / 10L" />
+
+          {/* Center Interactive Gameplay Area */}
+          <div className="relative flex-1 flex flex-col justify-end items-center overflow-hidden">
+            {/* Ancient Greek/Egyptian Stone Pillars & Pedestals */}
+            <StonePillar />
+            <StonePlatform />
+
+            {/* Glowing Flowing Water Bronze Faucet */}
+            <BronzeFaucet />
+
+            {/* Interactive Thick Transparent Glass Jugs Container */}
+            <GlassJugsContainer
+              jugStates={INITIAL_JUG_STATES}
+              onPourSuccess={handlePourSuccess}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
+
+          {/* Right Side Guide Sidebar */}
+          <RightSidebar historyList={historyList} />
         </div>
-      </main>
+
+        {/* Layer 4: Bottom Gold Instruction Bar */}
+        <BottomBanner />
+      </GameFrame>
     </div>
   );
 }
